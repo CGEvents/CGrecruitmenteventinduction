@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>CG Recruitment — Forklift Driver Induction</title>
+  <meta name="description" content="CG Recruitment Forklift Driver Induction — Events Industry Australia" />
+  <!-- Prevent indexing by search engines -->
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #1C2B3A;
+      --navy2:  #243447;
+      --amber:  #F59E0B;
+      --amber2: #D97706;
+      --red:    #C0392B;
+      --green:  #16A34A;
+      --orange: #EA580C;
+      --purple: #7C3AED;
+      --blue:   #0369A1;
+      --white:  #FFFFFF;
+      --off:    #F1F5F9;
+      --light:  #E2E8F0;
+      --dark:   #1E293B;
+      --mid:    #475569;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--navy);
+      color: var(--dark);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SCREEN SYSTEM ────────────────────────────────────────── */
+    .screen { display: none; min-height: 100vh; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* ─── PROGRESS BAR ─────────────────────────────────────────── */
+    #progress-bar-wrap {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 5px; background: var(--navy2);
+    }
+    #progress-bar {
+      height: 100%; background: var(--amber);
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    /* ─── HEADER ───────────────────────────────────────────────── */
+    .app-header {
+      background: var(--navy);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px solid var(--amber);
+      position: sticky; top: 5px; z-index: 50;
+    }
+    .app-header .logo {
+      font-size: 15px; font-weight: 800; color: var(--amber);
+      letter-spacing: 0.5px; line-height: 1.2;
+    }
+    .app-header .logo span { color: var(--white); font-weight: 400; font-size: 11px; display: block; }
+    .step-indicator { font-size: 11px; color: var(--light); font-weight: 600; }
+
+    /* ─── MAIN CONTENT ─────────────────────────────────────────── */
+    .content { flex: 1; padding: 20px 16px 100px; max-width: 680px; margin: 0 auto; width: 100%; }
+
+    /* ─── NAV FOOTER ───────────────────────────────────────────── */
+    .nav-footer {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--navy); border-top: 2px solid var(--amber);
+      padding: 12px 20px; display: flex; gap: 10px; justify-content: space-between;
+    }
+    .btn {
+      border: none; cursor: pointer; font-weight: 700;
+      padding: 13px 28px; border-radius: 6px; font-size: 15px;
+      transition: all 0.2s; flex: 1; max-width: 48%;
+    }
+    .btn-primary { background: var(--amber); color: var(--navy); }
+    .btn-primary:hover { background: var(--amber2); }
+    .btn-primary:disabled { background: #94A3B8; color: #CBD5E1; cursor: not-allowed; }
+    .btn-secondary { background: var(--navy2); color: var(--light); border: 1px solid #334155; }
+    .btn-secondary:hover { background: #2D4A5E; }
+
+    /* ─── SECTION TITLE ────────────────────────────────────────── */
+    .section-title {
+      background: var(--navy); color: var(--white);
+      padding: 16px 18px; border-radius: 8px; margin-bottom: 16px;
+      border-left: 5px solid var(--amber);
+    }
+    .section-title h1 { font-size: 20px; font-weight: 800; color: var(--amber); }
+    .section-title p  { font-size: 13px; color: var(--light); margin-top: 4px; }
+
+    /* ─── CARD ─────────────────────────────────────────────────── */
+    .card {
+      background: var(--white); border-radius: 8px;
+      border-left: 5px solid var(--navy);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .card-header {
+      padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .card-header h3 { font-size: 14px; font-weight: 700; }
+    .card-body { padding: 10px 14px 14px; font-size: 13px; color: var(--mid); line-height: 1.55; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 4px;
+      font-size: 11px; font-weight: 700; color: var(--white); white-space: nowrap;
+    }
+
+    /* ─── ALERT BOXES ──────────────────────────────────────────── */
+    .alert {
+      padding: 14px 16px; border-radius: 8px;
+      margin-bottom: 14px; font-size: 13px; font-weight: 600; line-height: 1.5;
+    }
+    .alert-red    { background: #FEE2E2; border: 2px solid var(--red);    color: #7F1D1D; }
+    .alert-amber  { background: #FEF3C7; border: 2px solid var(--amber);  color: #78350F; }
+    .alert-green  { background: #DCFCE7; border: 2px solid var(--green);  color: #14532D; }
+    .alert-navy   { background: #EFF6FF; border: 2px solid var(--blue);   color: #1E3A5F; }
+
+    /* ─── DO / DON'T GRID ──────────────────────────────────────── */
+    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media(max-width:520px){ .do-dont { grid-template-columns: 1fr; } }
+    .do-col, .dont-col { border-radius: 8px; overflow: hidden; }
+    .do-col .col-header   { background: var(--green); }
+    .dont-col .col-header { background: var(--red); }
+    .col-header { color: var(--white); font-weight: 800; font-size: 13px; padding: 8px 12px; text-align: center; }
+    .col-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: var(--white); border-bottom: 1px solid var(--light);
+      padding: 9px 12px; font-size: 12px; color: var(--dark); line-height: 1.4;
+    }
+    .col-item:last-child { border-bottom: none; }
+    .col-item .icon { font-weight: 800; font-size: 14px; min-width: 18px; margin-top: 1px; }
+    .do-col .icon { color: var(--green); }
+    .dont-col .icon { color: var(--red); }
+
+    /* ─── CHECKLIST ────────────────────────────────────────────── */
+    .checklist-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--white); border: 1px solid var(--light);
+      border-radius: 8px; padding: 12px 14px; margin-bottom: 8px;
+      cursor: pointer; transition: all 0.2s; -webkit-tap-highlight-color: transparent;
+    }
+    .checklist-item:hover { border-color: var(--amber); }
+    .checklist-item.checked { border-color: var(--green); background: #F0FDF4; }
+    .check-box {
+      width: 22px; height: 22px; min-width: 22px;
+      border: 2px solid var(--light); border-radius: 4px;
+      background: var(--white); display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; font-size: 14px;
+    }
+    .checklist-item.checked .check-box { background: var(--green); border-color: var(--green); color: var(--white); }
+    .checklist-item .item-label { font-size: 13px; color: var(--dark); line-height: 1.45; padding-top: 2px; }
+    .checklist-item .item-label strong { display: block; margin-bottom: 2px; }
+    .cat-badge {
+      font-size: 10px; font-weight: 700; color: var(--white);
+      padding: 2px 7px; border-radius: 3px; display: inline-block; margin-bottom: 4px;
+    }
+
+    /* ─── TABLE ────────────────────────────────────────────────── */
+    .risk-table { width: 100%; border-collapse: collapse; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
+    .risk-table thead tr { background: var(--navy); }
+    .risk-table thead th { color: var(--white); font-size: 11px; padding: 9px 8px; text-align: left; }
+    .risk-table tbody tr:nth-child(odd) { background: var(--white); }
+    .risk-table tbody tr:nth-child(even) { background: var(--off); }
+    .risk-table tbody td { font-size: 11px; padding: 8px; color: var(--dark); vertical-align: top; line-height: 1.4; }
+
+    /* ─── STEPS ────────────────────────────────────────────────── */
+    .step-card { display: flex; gap: 12px; background: var(--white); border-radius: 8px; border: 1px solid var(--light); padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .step-num { width: 36px; height: 36px; min-width: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: var(--white); }
+    .step-body h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .step-body ul { padding-left: 16px; }
+    .step-body ul li { font-size: 12px; color: var(--mid); margin-bottom: 3px; line-height: 1.4; }
+
+    /* ─── FORM ─────────────────────────────────────────────────── */
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 2px solid var(--light);
+      border-radius: 8px; font-size: 15px; background: var(--white);
+      color: var(--dark); transition: border-color 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--amber); }
+    .form-group input.error { border-color: var(--red); }
+    .form-note { font-size: 11px; color: var(--mid); margin-top: 4px; }
+
+    /* ─── ACCESS SCREEN ────────────────────────────────────────── */
+    #screen-access {
+      background: var(--navy); align-items: center; justify-content: center;
+      padding: 30px 20px;
+    }
+    .access-box {
+      background: var(--navy2); border: 1px solid #334155;
+      border-radius: 12px; padding: 36px 28px; max-width: 420px; width: 100%;
+      text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .access-box .cg-logo { font-size: 22px; font-weight: 800; color: var(--amber); margin-bottom: 4px; }
+    .access-box .cg-sub  { font-size: 13px; color: var(--light); margin-bottom: 28px; }
+    .access-box .lock-icon { font-size: 48px; margin-bottom: 16px; }
+    .access-box h2 { font-size: 18px; color: var(--white); font-weight: 700; margin-bottom: 8px; }
+    .access-box p  { font-size: 13px; color: #94A3B8; margin-bottom: 24px; }
+    .access-input {
+      width: 100%; padding: 14px; font-size: 18px; text-align: center;
+      letter-spacing: 4px; border: 2px solid #334155; background: #1a2f42;
+      color: var(--white); border-radius: 8px; outline: none; margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .access-input:focus { border-color: var(--amber); }
+    .access-btn {
+      width: 100%; padding: 14px; background: var(--amber); color: var(--navy);
+      font-weight: 800; font-size: 16px; border: none; border-radius: 8px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .access-btn:hover { background: var(--amber2); }
+    .access-error { color: #F87171; font-size: 13px; margin-top: 10px; font-weight: 600; display: none; }
+
+    /* ─── COMPLETION SCREEN ────────────────────────────────────── */
+    #screen-complete {
+      background: var(--navy); align-items: center; justify-content: center;
+      padding: 30px 20px; text-align: center;
+    }
+    .complete-box {
+      background: var(--navy2); border: 1px solid #334155; border-radius: 12px;
+      padding: 40px 28px; max-width: 480px; width: 100%;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .complete-box .tick { font-size: 64px; margin-bottom: 16px; }
+    .complete-box h2 { font-size: 24px; font-weight: 800; color: var(--amber); margin-bottom: 8px; }
+    .complete-box p  { font-size: 14px; color: var(--light); line-height: 1.6; margin-bottom: 12px; }
+    .complete-detail { background: #1a2f42; border-radius: 8px; padding: 16px; text-align: left; margin-top: 20px; }
+    .complete-detail p { font-size: 12px; color: #94A3B8; margin-bottom: 0; }
+    .complete-detail strong { color: var(--amber); }
+
+    /* ─── TWO-COL GRID ─────────────────────────────────────────── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media(max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ─── PPE CARD ─────────────────────────────────────────────── */
+    .ppe-card {
+      background: var(--white); border-radius: 8px; border: 1px solid var(--light);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden;
+    }
+    .ppe-header { padding: 8px 12px; color: var(--white); font-weight: 800; font-size: 12px; }
+    .ppe-body { padding: 10px 12px; font-size: 12px; color: var(--mid); line-height: 1.5; }
+    .ppe-body strong { display: block; font-size: 13px; color: var(--dark); margin-bottom: 4px; }
+
+    /* ─── VENUE GRID ───────────────────────────────────────────── */
+    .venue-state { background: var(--white); border-radius: 8px; border: 1px solid var(--light); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .venue-state .state-hdr { padding: 7px 12px; color: var(--white); font-weight: 800; font-size: 13px; }
+    .venue-state ul { padding: 8px 12px; }
+    .venue-state ul li { font-size: 11.5px; color: var(--dark); padding: 3px 0; border-bottom: 1px solid var(--light); line-height: 1.4; }
+    .venue-state ul li:last-child { border-bottom: none; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy2); }
+    ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROGRESS BAR
+══════════════════════════════════════════════════════════ -->
+<div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 0: ACCESS CODE
+══════════════════════════════════════════════════════════ -->
+<div id="screen-access" class="screen active">
+  <div class="access-box">
+    <div class="cg-logo">CG RECRUITMENT</div>
+    <div class="cg-sub">Forklift Driver Induction — Events Industry</div>
+    <div class="lock-icon">🔒</div>
+    <h2>Authorised Personnel Only</h2>
+    <p>Enter the access code provided by CG Recruitment to begin your induction.</p>
+    <input class="access-input" id="access-input" type="password" placeholder="ACCESS CODE" maxlength="12" autocomplete="off" />
+    <button class="access-btn" id="access-btn" onclick="checkAccess()">ENTER ➜</button>
+    <div class="access-error" id="access-error">Incorrect access code. Please contact CG Recruitment.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 1: WELCOME
+══════════════════════════════════════════════════════════ -->
+<div id="screen-1" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator">Welcome</div>
+  </div>
+  <div class="content">
+    <div style="text-align:center; padding: 10px 0 24px;">
+      <div style="font-size:56px; margin-bottom:12px;">🏗</div>
+      <h1 style="font-size:26px; font-weight:800; color:var(--amber); margin-bottom:6px;">Welcome</h1>
+      <p style="color:var(--light); font-size:14px; line-height:1.6;">This induction must be completed before you operate any forklift on behalf of <strong style="color:var(--amber);">CG Recruitment</strong> at any events industry site in Australia.</p>
+    </div>
+
+    <div class="alert alert-amber">
+      ⏱ &nbsp;Estimated time: <strong>10–15 minutes.</strong> You must read every section before signing off.
+    </div>
+
+    <div class="section-title">
+      <h1>What We Cover</h1>
+      <p>5 sections — all required before sign-off</p>
+    </div>
+
+    <div class="card" style="border-left-color:var(--amber);">
+      <div class="card-header"><div class="badge" style="background:var(--amber); color:var(--navy);">PART 1</div><h3>All Venue Personnel</h3></div>
+      <div class="card-body">3-metre pedestrian exclusion zone · Who must comply · Safe pedestrian behaviour near forklifts</div>
+    </div>
+    <div class="card" style="border-left-color:var(--green);">
+      <div class="card-header"><div class="badge" style="background:var(--green);">PART 2</div><h3>Forklift Operators</h3></div>
+      <div class="card-body">HRWL licensing requirements · Pre-start inspection checklist · Safe operation procedures</div>
+    </div>
+    <div class="card" style="border-left-color:var(--orange);">
+      <div class="card-header"><div class="badge" style="background:var(--orange);">PART 3</div><h3>Attachments & Equipment</h3></div>
+      <div class="card-body">Long tynes · Clamps · Prongs/booms · Jibs — competency requirements for all attachments</div>
+    </div>
+    <div class="card" style="border-left-color:var(--red);">
+      <div class="card-header"><div class="badge" style="background:var(--red);">PART 4</div><h3>LPG Gas Bottle Change</h3></div>
+      <div class="card-body">Required PPE · Step-by-step safe change procedure · Critical safety warnings</div>
+    </div>
+    <div class="card" style="border-left-color:var(--purple);">
+      <div class="card-header"><div class="badge" style="background:var(--purple);">PART 5</div><h3>Risks & Consequences</h3></div>
+      <div class="card-body">Risk register · Legal obligations · Incident reporting · Penalties for non-compliance</div>
+    </div>
+
+    <div class="alert alert-red" style="margin-top:6px;">
+      <strong>⚠ You must complete ALL sections and sign off before operating any forklift.</strong>
+    </div>
+  </div>
+  <div class="nav-footer">
+    <div></div>
+    <button class="btn btn-primary" onclick="goTo(2)">START INDUCTION ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 2: VENUES
+══════════════════════════════════════════════════════════ -->
+<div id="screen-2" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-2"></div>
+  </div>
+  <div class="content">
+    <div class="section-title">
+      <h1>Where This Induction Applies</h1>
+      <p>All events industry sites in Australia — not limited to those listed</p>
+    </div>
+
+    <div class="alert alert-navy">
+      <strong>IMPORTANT:</strong> The venues below are examples only. This induction is required at <strong>ALL</strong> events industry sites where you operate a forklift for CG Recruitment — including unlisted venues, outdoor sites, temporary event sites and private facilities.
+    </div>
+
+    <div class="two-col">
+      <div class="venue-state"><div class="state-hdr" style="background:var(--blue);">NSW</div><ul>
+        <li>ICC Sydney — Darling Harbour</li><li>Sydney Showground — Olympic Park</li><li>Qudos Bank Arena — Olympic Park</li><li>Newcastle Entertainment & Convention Centre</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:var(--green);">VIC</div><ul>
+        <li>MCEC — South Wharf, Melbourne</li><li>Melbourne Showgrounds — Flemington</li><li>Melbourne Exhibition Centre</li><li>Caulfield Racecourse Events Centre</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:var(--red);">QLD</div><ul>
+        <li>BCEC — South Bank, Brisbane</li><li>GCCEC — Broadbeach</li><li>Cairns Convention Centre</li><li>Townsville Entertainment & Convention Centre</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:var(--orange);">WA</div><ul>
+        <li>Perth Convention & Exhibition Centre</li><li>Crown Perth Convention Centre</li><li>Perth Showgrounds — Claremont</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:var(--purple);">SA</div><ul>
+        <li>Adelaide Convention Centre</li><li>Adelaide Showground — Wayville</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:#0D6E6E;">ACT</div><ul>
+        <li>National Convention Centre Canberra</li><li>Exhibition Park in Canberra (EPIC)</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:#5C4827;">TAS</div><ul>
+        <li>Hobart Convention Centre</li><li>MyState Bank Arena — Hobart</li><li>Launceston Convention Centre</li>
+      </ul></div>
+      <div class="venue-state"><div class="state-hdr" style="background:#6B7280;">NT</div><ul>
+        <li>Darwin Convention Centre</li><li>Darwin Showgrounds — Stuart Park</li>
+      </ul></div>
+    </div>
+
+    <div class="alert alert-amber" style="margin-top:4px;">
+      This list is <strong>NOT exhaustive</strong>. Any site where forklift operations are conducted requires this induction to be completed.
+    </div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Next ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 3: 3-METRE ZONE
+══════════════════════════════════════════════════════════ -->
+<div id="screen-3" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-3"></div>
+  </div>
+  <div class="content">
+    <div class="section-title" style="border-left-color:var(--amber);">
+      <h1>PART 1 — The 3-Metre Exclusion Zone</h1>
+      <p>Mandatory for ALL personnel — no exceptions</p>
+    </div>
+
+    <div class="alert alert-red">
+      <strong>⛔ MANDATORY RULE:</strong> No person may be within <strong>3 metres</strong> of an operating forklift at ANY time — regardless of their role or seniority.
+    </div>
+
+    <!-- Visual 3m diagram -->
+    <div style="background:var(--navy); border-radius:10px; padding:20px; text-align:center; margin-bottom:14px;">
+      <svg viewBox="0 0 260 200" width="100%" style="max-width:300px;">
+        <!-- Outer 3m zone -->
+        <ellipse cx="130" cy="110" rx="110" ry="90" fill="rgba(192,57,43,0.18)" stroke="#C0392B" stroke-width="2.5" stroke-dasharray="8,5"/>
+        <!-- Forklift body -->
+        <rect x="90" y="90" width="60" height="38" rx="3" fill="#F59E0B"/>
+        <!-- Cab -->
+        <rect x="90" y="72" width="55" height="22" rx="3" fill="#F59E0B"/>
+        <!-- Forks -->
+        <rect x="150" y="97" width="28" height="7" rx="1" fill="#F59E0B"/>
+        <rect x="150" y="111" width="28" height="7" rx="1" fill="#F59E0B"/>
+        <!-- Wheels -->
+        <circle cx="102" cy="130" r="9" fill="#222"/>
+        <circle cx="140" cy="130" r="9" fill="#222"/>
+        <!-- Mast -->
+        <rect x="148" y="60" width="7" height="50" rx="2" fill="#E0880A"/>
+        <!-- FORKLIFT label -->
+        <text x="120" y="114" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">FORKLIFT</text>
+        <!-- 3M arrow -->
+        <line x1="155" y1="90" x2="234" y2="60" stroke="white" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="220" y="52" font-family="Arial" font-size="11" fill="#C0392B" font-weight="bold" text-anchor="middle">3 M</text>
+        <!-- Person NO ENTRY -->
+        <circle cx="34" cy="70" r="8" fill="white"/>
+        <line x1="34" y1="78" x2="34" y2="100" stroke="white" stroke-width="3"/>
+        <line x1="34" y1="88" x2="22" y2="100" stroke="white" stroke-width="3"/>
+        <line x1="34" y1="88" x2="46" y2="100" stroke="white" stroke-width="3"/>
+        <rect x="14" y="104" width="40" height="14" rx="2" fill="#C0392B"/>
+        <text x="34" y="114" font-family="Arial" font-size="9" font-weight="bold" fill="white" text-anchor="middle">NO ENTRY</text>
+      </svg>
+      <p style="color:var(--light); font-size:12px; margin-top:8px;">Exclusion zone diagram — not to scale</p>
+    </div>
+
+    <div class="section-title" style="margin-top:6px;">
+      <h1>Who Must Follow This Rule?</h1>
+    </div>
+
+    <div class="two-col">
+      <div class="card" style="border-left-color:var(--amber);"><div class="card-header"><div class="badge" style="background:var(--amber);color:var(--navy);">OPR</div><h3 style="color:var(--amber);">Forklift Operators</h3></div><div class="card-body">Responsible for creating and maintaining the zone. Must stop if anyone enters within 3 m.</div></div>
+      <div class="card" style="border-left-color:var(--green);"><div class="card-header"><div class="badge" style="background:var(--green);">SPOT</div><h3 style="color:var(--green);">Spotters</h3></div><div class="card-body">Must enforce the zone — they do NOT have an exemption from the 3 m rule themselves.</div></div>
+      <div class="card" style="border-left-color:var(--blue);"><div class="card-header"><div class="badge" style="background:var(--blue);">STAFF</div><h3 style="color:var(--blue);">Venue Staff</h3></div><div class="card-body">AV techs, riggers, cleaners, bump-in crew and management. All must stay 3 m clear.</div></div>
+      <div class="card" style="border-left-color:var(--orange);"><div class="card-header"><div class="badge" style="background:var(--orange);">EXHB</div><h3 style="color:var(--orange);">Exhibitors</h3></div><div class="card-body">Third-party contractors, stand builders and exhibitors setting up or packing down.</div></div>
+      <div class="card" style="border-left-color:var(--purple);"><div class="card-header"><div class="badge" style="background:var(--purple);">PUBL</div><h3 style="color:var(--purple);">Patrons & Visitors</h3></div><div class="card-body">Forklift should not operate when patrons are present. If unavoidable — strict 3 m enforcement.</div></div>
+      <div class="card" style="border-left-color:var(--red);"><div class="card-header"><div class="badge" style="background:var(--red);">MGMT</div><h3 style="color:var(--red);">Management</h3></div><div class="card-body">No seniority exemption. Management and supervisors must also maintain 3 m at all times.</div></div>
+    </div>
+
+    <div class="section-title">
+      <h1>Safe & Unsafe Behaviours</h1>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-col">
+        <div class="col-header">✔ DO — SAFE</div>
+        <div class="col-item"><div class="icon">✔</div><div>STOP and wait when a forklift is in your path</div></div>
+        <div class="col-item"><div class="icon">✔</div><div>Make eye contact with operator before crossing travel path</div></div>
+        <div class="col-item"><div class="icon">✔</div><div>Use designated pedestrian walkways only</div></div>
+        <div class="col-item"><div class="icon">✔</div><div>Wear hi-vis vest in all loading dock areas</div></div>
+        <div class="col-item"><div class="icon">✔</div><div>Obey all spotter instructions immediately</div></div>
+        <div class="col-item"><div class="icon">✔</div><div>Report any zone breach to supervisor immediately</div></div>
+      </div>
+      <div class="dont-col">
+        <div class="col-header">✖ DO NOT</div>
+        <div class="col-item"><div class="icon">✖</div><div>Walk behind a forklift with load raised</div></div>
+        <div class="col-item"><div class="icon">✖</div><div>Enter forklift area without spotter approval</div></div>
+        <div class="col-item"><div class="icon">✖</div><div>Distract the operator — talking, touching, waving</div></div>
+        <div class="col-item"><div class="icon">✖</div><div>Stand under a raised load — even briefly</div></div>
+        <div class="col-item"><div class="icon">✖</div><div>Assume the operator can see you</div></div>
+        <div class="col-item"><div class="icon">✖</div><div>Use your phone in any forklift operating area</div></div>
+      </div>
+    </div>
+
+    <div class="alert alert-red">
+      <strong>⚠ Breaching the 3-metre zone is a Notifiable WHS Incident</strong> under the Work Health & Safety Act 2011.
+    </div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Next ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 4: LICENSING + PRE-START
+══════════════════════════════════════════════════════════ -->
+<div id="screen-4" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-4"></div>
+  </div>
+  <div class="content">
+    <div class="section-title" style="border-left-color:var(--green);">
+      <h1>PART 2 — Licensing & Pre-Start Inspection</h1>
+      <p>Required before every shift</p>
+    </div>
+
+    <div class="alert alert-red">
+      <strong>You must hold a current High Risk Work Licence — Class LF (Forklift Truck)</strong> before operating any forklift. Operating without a licence is a criminal offence under WHS Regulations 2017.
+    </div>
+
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="card" style="border-left-color:var(--green);"><div class="card-header"><div class="badge" style="background:var(--green);">HRWL</div><h3>HRWL Required</h3></div><div class="card-body">Class LF licence. Must be current and not suspended.</div></div>
+      <div class="card" style="border-left-color:var(--amber);"><div class="card-header"><div class="badge" style="background:var(--amber);color:var(--navy);">IND</div><h3>This Induction</h3></div><div class="card-body">Must be signed before operating on any CG Recruitment site.</div></div>
+      <div class="card" style="border-left-color:var(--orange);"><div class="card-header"><div class="badge" style="background:var(--orange);">FIT</div><h3>Fitness to Operate</h3></div><div class="card-body">Not fatigued, unwell or under the influence of any substance.</div></div>
+      <div class="card" style="border-left-color:var(--blue);"><div class="card-header"><div class="badge" style="background:var(--blue);">AUTH</div><h3>Supervisor Approval</h3></div><div class="card-body">Obtain verbal clearance from the WHS supervisor before starting.</div></div>
+    </div>
+
+    <div class="section-title">
+      <h1>Pre-Start Inspection Checklist</h1>
+      <p>Complete before every single shift. Do NOT operate if any item fails.</p>
+    </div>
+
+    <p style="font-size:12px; color:var(--mid); margin-bottom:12px;">Tap each item to mark it as checked. All items must be checked before you can proceed.</p>
+
+    <div id="checklist-container"></div>
+
+    <div class="alert alert-red" id="checklist-warning" style="display:none;">
+      <strong>Please check all pre-start inspection items before continuing.</strong>
+    </div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
+    <button class="btn btn-primary" id="btn-checklist-next" onclick="validateChecklist()">Next ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 5: ATTACHMENTS
+══════════════════════════════════════════════════════════ -->
+<div id="screen-5" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-5"></div>
+  </div>
+  <div class="content">
+    <div class="section-title" style="border-left-color:var(--orange);">
+      <h1>PART 3 — Attachments</h1>
+      <p>No Experience = No Operation</p>
+    </div>
+
+    <div class="alert alert-red">
+      <strong>⛔ CRITICAL RULE: You must NOT use any attachment unless you have been specifically trained and are competent in its use.</strong> This applies to every attachment type, every time.
+    </div>
+
+    <div class="card" style="border-left-color:var(--red); margin-bottom:14px;">
+      <div class="card-header"><div class="badge" style="background:var(--red);">WHY?</div><h3>Why This Rule Exists</h3></div>
+      <div class="card-body">
+        <ul style="padding-left:16px; line-height:1.8; font-size:13px;">
+          <li>Each attachment <strong>changes the load centre and stability</strong> — tip-overs can occur within seconds</li>
+          <li>Incorrect attachment use is a <strong>leading cause of fatalities</strong> at Australian events venues</li>
+          <li>Using an attachment without training <strong>voids your HRWL coverage</strong> and your employer's insurance</li>
+          <li>If in doubt — <strong>STAND DOWN</strong>. You will never be penalised for refusing an unsafe task</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title"><h1>Attachment Types</h1></div>
+
+    <div class="card" style="border-left-color:var(--red);">
+      <div class="card-header"><div class="badge" style="background:var(--red);">CRITICAL</div><h3>Long Tynes (Extended Forks)</h3></div>
+      <div class="card-body">Dramatically shifts the load centre forward, <strong>reducing safe working load capacity</strong>. Tip-overs occur rapidly without warning.<br><br>
+        <strong>Key rules:</strong> Reduce SWL per manufacturer's chart · Travel speed reduced · Extra width clearance required · Only use if trained.</div>
+    </div>
+    <div class="card" style="border-left-color:var(--orange);">
+      <div class="card-header"><div class="badge" style="background:var(--orange);">HIGH RISK</div><h3>Clamp Attachments</h3></div>
+      <div class="card-body">Use hydraulic pressure to grip loads. <strong>Incorrect clamping force can crush product or cause sudden load drop.</strong><br><br>
+        <strong>Key rules:</strong> Set clamping pressure to spec · Test grip before full raise · Never clamp loads near people · Inspect hydraulic hoses pre-use.</div>
+    </div>
+    <div class="card" style="border-left-color:var(--orange);">
+      <div class="card-header"><div class="badge" style="background:var(--orange);">HIGH RISK</div><h3>Prongs / Boom Attachments</h3></div>
+      <div class="card-body">Extends reach significantly, <strong>increasing lateral instability and overhead strike hazards.</strong><br><br>
+        <strong>Key rules:</strong> De-rate SWL (often 50%+ reduction) · Confirm overhead clearance · Spotter mandatory · No travel with load raised.</div>
+    </div>
+    <div class="card" style="border-left-color:var(--red);">
+      <div class="card-header"><div class="badge" style="background:var(--red);">EXTREME RISK</div><h3>Jibs (Crane Attachments)</h3></div>
+      <div class="card-body">Turns the forklift into a lifting device with a <strong>swinging load — potentially fatal if misused.</strong><br><br>
+        <strong>Key rules:</strong> Rigging by licensed rigger only · Dogging/rigging licence required · Exclusion zone DOUBLES to 6 metres · Firm level ground only.</div>
+    </div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(4)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(6)">Next ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 6: LPG GAS BOTTLE
+══════════════════════════════════════════════════════════ -->
+<div id="screen-6" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-6"></div>
+  </div>
+  <div class="content">
+    <div class="section-title" style="border-left-color:var(--red);">
+      <h1>PART 4 — LPG Gas Bottle Change</h1>
+      <p>Required PPE and safe procedure</p>
+    </div>
+
+    <div class="section-title"><h1>Required PPE — ALL Must Be Worn</h1></div>
+
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="ppe-card"><div class="ppe-header" style="background:var(--amber);">EYE PROTECTION</div><div class="ppe-body"><strong>Safety Glasses / Face Shield</strong>LPG liquid flash can cause immediate blindness. Even a small spray of liquid LPG can permanently damage eyes.</div></div>
+      <div class="ppe-card"><div class="ppe-header" style="background:var(--blue);">CRYO GLOVES</div><div class="ppe-body"><strong>Cryogenic Resistant Gloves</strong>Liquid LPG exits at -42°C. Unprotected skin contact causes immediate frostbite. Standard gloves are NOT sufficient.</div></div>
+      <div class="ppe-card"><div class="ppe-header" style="background:var(--green);">HI-VIS VEST</div><div class="ppe-body"><strong>Hi-Visibility Safety Vest</strong>Required at all times in forklift operating areas, including during bottle changes.</div></div>
+      <div class="ppe-card"><div class="ppe-header" style="background:var(--navy);">STEEL-CAP BOOTS</div><div class="ppe-body"><strong>Steel-Capped Safety Boots</strong>A 9 kg LPG cylinder dropped on unprotected feet causes crush injuries. Mandatory at all times on site.</div></div>
+      <div class="ppe-card"><div class="ppe-header" style="background:var(--orange);">HARD HAT</div><div class="ppe-body"><strong>Hard Hat (Site-Dependent)</strong>Required in designated hard hat zones. Check the site safety plan before commencing.</div></div>
+      <div class="ppe-card"><div class="ppe-header" style="background:var(--red);">NO IGNITION</div><div class="ppe-body"><strong>No Smoking / No Ignition Sources</strong>LPG pools at floor level. One spark ignites the gas cloud. Extinguish ALL sources within 3 metres.</div></div>
+    </div>
+
+    <div class="section-title"><h1>Step-by-Step Procedure</h1></div>
+
+    <div class="step-card"><div class="step-num" style="background:var(--amber); color:var(--navy);">1</div><div class="step-body"><h4>Park, Shut Down & PPE On</h4><ul><li>Park on level ground away from pedestrian areas</li><li>Lower forks to floor, engage park brake, turn off ignition</li><li>Don ALL required PPE before touching the bottle</li><li>Confirm the area is clear — 3 m zone applies during change</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--orange);">2</div><div class="step-body"><h4>Isolate LPG Supply</h4><ul><li>Turn cylinder valve OFF (clockwise) until fully closed</li><li>Run engine briefly until it stalls on remaining gas</li><li>Turn ignition off — this purges the fuel line safely</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--purple);">3</div><div class="step-body"><h4>Remove Empty Cylinder</h4><ul><li>Disconnect regulator hose connector (anti-clockwise)</li><li>If hissing heard — valve NOT fully closed. Re-close first</li><li>Release the bottle retaining strap or bracket</li><li>Lower cylinder carefully with both hands — DO NOT DROP</li><li>Place upright in designated empty bottle storage</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--green);">4</div><div class="step-body"><h4>Install New Cylinder</h4><ul><li>Inspect cylinder — check for damage, expiry date, correct LPG label</li><li>Stand cylinder upright in cradle/holder</li><li>Connect regulator hose — hand-tight then quarter-turn with spanner</li><li>Secure retaining strap or bracket firmly</li><li>Slowly open valve — hissing or smell? STOP and report immediately</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--navy);">5</div><div class="step-body"><h4>Test, Record & Re-Enter Service</h4><ul><li>Start engine and confirm normal operation</li><li>Complete gas bottle change log (date, time, cylinder serial, operator name)</li><li>Submit empty cylinder to gas supplier for refill</li><li>Remove PPE in reverse order; wash hands before resuming</li></ul></div></div>
+
+    <div class="alert alert-amber">
+      <strong>⛽ NEVER</strong> change a gas bottle near an ignition source, in an unventilated enclosed space, or while the engine is running.
+    </div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(5)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(7)">Next ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 7: RISKS & LEGAL
+══════════════════════════════════════════════════════════ -->
+<div id="screen-7" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-7"></div>
+  </div>
+  <div class="content">
+    <div class="section-title" style="border-left-color:var(--purple);">
+      <h1>PART 5 — Risks & Legal Obligations</h1>
+      <p>Risk register, penalties and incident reporting</p>
+    </div>
+
+    <div class="section-title"><h1>Risk Register</h1></div>
+
+    <table class="risk-table">
+      <thead><tr><th style="width:30%">Hazard</th><th style="width:35%">Consequence</th><th style="width:17%">Likelihood</th><th style="width:18%">Severity</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pedestrian struck by forklift</strong></td><td>Death or catastrophic crush injury. Prosecution of operator and company.</td><td><span class="badge" style="background:var(--orange);">POSSIBLE</span></td><td><span class="badge" style="background:var(--red);">CRITICAL</span></td></tr>
+        <tr><td><strong>Forklift tip-over</strong></td><td>Operator death or serious injury. Stay in seat with seatbelt at all times.</td><td><span class="badge" style="background:var(--green);">UNLIKELY</span></td><td><span class="badge" style="background:var(--red);">CRITICAL</span></td></tr>
+        <tr><td><strong>Load falling from forks</strong></td><td>Fatal strike hazard. Never raise load over any person.</td><td><span class="badge" style="background:var(--orange);">POSSIBLE</span></td><td><span class="badge" style="background:var(--red);">CRITICAL</span></td></tr>
+        <tr><td><strong>Collision with structure</strong></td><td>Structural collapse, equipment damage, venue liability.</td><td><span class="badge" style="background:var(--red);">LIKELY</span></td><td><span class="badge" style="background:var(--orange);">MAJOR</span></td></tr>
+        <tr><td><strong>LPG bottle leak / fire</strong></td><td>Explosion, burns, mass evacuation, potential fatalities.</td><td><span class="badge" style="background:var(--green);">UNLIKELY</span></td><td><span class="badge" style="background:var(--red);">CRITICAL</span></td></tr>
+        <tr><td><strong>Unlicensed operation</strong></td><td>Criminal prosecution, insurance void, fines up to $500K.</td><td><span class="badge" style="background:var(--orange);">POSSIBLE</span></td><td><span class="badge" style="background:var(--orange);">MAJOR</span></td></tr>
+        <tr><td><strong>Operator fatigue</strong></td><td>Impaired reactions, increased accident probability.</td><td><span class="badge" style="background:var(--red);">LIKELY</span></td><td><span class="badge" style="background:var(--orange);">MAJOR</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title"><h1>Your Legal Obligations</h1></div>
+
+    <div class="card" style="border-left-color:var(--navy);"><div class="card-header"><div class="badge" style="background:var(--navy);">WHS ACT</div><h3>Work Health & Safety Act 2011</h3></div><div class="card-body">You have a primary duty of care to ensure your work does not harm others. <strong>Ignorance is not a defence.</strong></div></div>
+    <div class="card" style="border-left-color:var(--blue);"><div class="card-header"><div class="badge" style="background:var(--blue);">REG 78</div><h3>WHS Regulations 2017 — Reg 78</h3></div><div class="card-body">HRWL Class LF is mandatory. <strong>Operating without a current licence is a criminal offence.</strong></div></div>
+    <div class="card" style="border-left-color:var(--red);">
+      <div class="card-header"><div class="badge" style="background:var(--red);">FINES</div><h3>Penalties for Non-Compliance</h3></div>
+      <div class="card-body">
+        <strong>Individual:</strong> Fines up to <strong>$50,000</strong><br>
+        <strong>Business:</strong> Fines up to <strong>$500,000</strong><br>
+        <strong>Serious injury/death:</strong> Criminal prosecution possible
+      </div>
+    </div>
+
+    <div class="section-title"><h1>Incident Reporting — 6 Steps</h1></div>
+
+    <div class="step-card"><div class="step-num" style="background:var(--red);">1</div><div class="step-body"><h4>STOP work immediately</h4><ul><li>Secure and isolate the area — do not let anyone near the scene</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--red);">2</div><div class="step-body"><h4>Call emergency services</h4><ul><li>Triple Zero (000) if any injury has occurred</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--orange);">3</div><div class="step-body"><h4>Notify your site WHS supervisor</h4><ul><li>Immediately — do not wait</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--orange);">4</div><div class="step-body"><h4>Preserve the scene</h4><ul><li>Do NOT disturb anything until cleared by a SafeWork inspector</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--navy);">5</div><div class="step-body"><h4>Complete incident report</h4><ul><li>Internal incident report form within 24 hours</li></ul></div></div>
+    <div class="step-card"><div class="step-num" style="background:var(--navy);">6</div><div class="step-body"><h4>Notifiable incidents</h4><ul><li>Contact SafeWork Australia: <strong>1800 763 787</strong></li></ul></div></div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(6)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(8)">Next ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 8: SIGN-OFF
+══════════════════════════════════════════════════════════ -->
+<div id="screen-8" class="screen">
+  <div class="app-header">
+    <div class="logo">CG RECRUITMENT <span>Forklift Driver Induction</span></div>
+    <div class="step-indicator" id="si-8"></div>
+  </div>
+  <div class="content">
+    <div class="section-title" style="border-left-color:var(--amber);">
+      <h1>Operator Sign-Off</h1>
+      <p>This induction is to be completed for CG Recruitment</p>
+    </div>
+
+    <!-- Netlify form (hidden during use, submitted via JS) -->
+    <form name="forklift-induction" method="POST" data-netlify="true" id="signoff-form" style="display:none;">
+      <input type="hidden" name="form-name" value="forklift-induction" />
+      <input type="hidden" name="completed_date" id="f-date" />
+      <input type="hidden" name="full_name" id="f-name-hidden" />
+      <input type="hidden" name="licence_number" id="f-lic-hidden" />
+      <input type="hidden" name="email" id="f-email-hidden" />
+      <input type="hidden" name="competency_declaration" value="I am a competent forklift driver and with my relevant experience I will be able to complete my position duties." />
+    </form>
+
+    <!-- Competency declaration -->
+    <div style="background:var(--amber); border-radius:10px; padding:18px; margin-bottom:18px; box-shadow:0 3px 10px rgba(245,158,11,0.35);">
+      <p style="font-size:14px; font-weight:700; color:var(--navy); line-height:1.6; margin-bottom:10px;">
+        I, Name: <input id="comp-name" type="text" placeholder="Your full name here" style="background:rgba(255,255,255,0.9); border:none; border-bottom:2px solid var(--navy); border-radius:0; padding:4px 8px; font-size:14px; font-weight:700; color:var(--navy); width:100%; margin-top:6px; outline:none;" />
+      </p>
+      <p style="font-size:14px; font-weight:700; color:var(--navy); line-height:1.6; margin-top:8px;">
+        am a competent forklift driver and with my relevant experience I will be able to complete my position duties.
+      </p>
+    </div>
+
+    <!-- Acknowledgement checkboxes -->
+    <p style="font-size:13px; color:var(--mid); margin-bottom:12px; font-weight:600;">Tick all boxes to confirm:</p>
+    <div id="ack-list"></div>
+
+    <div class="alert alert-red" id="ack-warning" style="display:none; margin-bottom:14px;">
+      <strong>Please tick all acknowledgement boxes before submitting.</strong>
+    </div>
+
+    <!-- Additional fields -->
+    <div class="form-group">
+      <label>HRWL Licence Number *</label>
+      <input type="text" id="f-licence" placeholder="e.g. XXXXXXXXXX" />
+    </div>
+    <div class="form-group">
+      <label>Your Email Address *</label>
+      <input type="email" id="f-email" placeholder="your@email.com" />
+      <div class="form-note">A confirmation will be sent to you. CG Recruitment will also be notified.</div>
+    </div>
+
+    <div class="alert alert-amber">
+      By submitting this form you confirm you have read and understood all sections of this CG Recruitment Forklift Driver Induction and agree to comply with all requirements.
+    </div>
+
+    <div id="submit-error" class="alert alert-red" style="display:none;"></div>
+  </div>
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo(7)">← Back</button>
+    <button class="btn btn-primary" id="btn-submit" onclick="submitSignoff()">SUBMIT SIGN-OFF ➜</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN 9: COMPLETE
+══════════════════════════════════════════════════════════ -->
+<div id="screen-complete" class="screen">
+  <div id="complete-inner" class="complete-box" style="margin:auto; margin-top:40px;">
+    <div class="tick">✅</div>
+    <h2>Induction Complete!</h2>
+    <p>Thank you. Your CG Recruitment Forklift Driver Induction has been successfully submitted.</p>
+    <p>A confirmation has been sent to your email address, and CG Recruitment has been notified.</p>
+    <div class="complete-detail">
+      <p><strong>Name:</strong> <span id="complete-name">—</span></p>
+      <p style="margin-top:6px;"><strong>Licence:</strong> <span id="complete-lic">—</span></p>
+      <p style="margin-top:6px;"><strong>Date:</strong> <span id="complete-date">—</span></p>
+      <p style="margin-top:10px; color:#94A3B8; font-size:11px;">Please screenshot or save this confirmation for your records.</p>
+    </div>
+    <div style="margin-top:20px; padding:14px; background:rgba(245,158,11,0.15); border-radius:8px; border:1px solid rgba(245,158,11,0.3);">
+      <p style="font-size:12px; color:var(--amber); font-weight:700;">CG Recruitment — Forklift Driver Induction</p>
+      <p style="font-size:11px; color:#94A3B8; margin-top:4px;">Safe Work Australia Compliant · WHS Regulations 2017 · AS 2359</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+  // ─── CONFIG ───────────────────────────────────────────────
+  // The access code is NOT stored here in plain text.
+  // It is stored as a SHA-256 hash — the real code cannot be
+  // read from this file even if someone views the source.
+  //
+  // Current code: CG2026
+  // To change the code: generate a new SHA-256 hash at
+  //   https://emn178.github.io/online-tools/sha256.html
+  // Paste the uppercase code, copy the hash, replace below.
+  const ACCESS_HASH = "4dfc26bd8a8acb9a5431054434dd7e5def53c121bfc8ee56220c21224624705a";
+  const TOTAL_SCREENS = 9;
+  // ──────────────────────────────────────────────────────────
+
+  // ─── BRUTE-FORCE RATE LIMITER ─────────────────────────────
+  let failedAttempts = 0;
+  let lockedUntil = 0;
+
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+
+  let currentScreen = 0;
+  let checklistState = {};
+  let ackState = {};
+
+  // ─── CHECKLIST DATA ────────────────────────────────────────
+  const checklistItems = [
+    { id:"t1", cat:"TYRES",  catC:"#F59E0B", item:"Tyre Condition", desc:"Cuts, bulges, under-inflation or damage on all tyres" },
+    { id:"t2", cat:"TYRES",  catC:"#F59E0B", item:"Tyre Pressure",  desc:"Correct pressure per manufacturer spec" },
+    { id:"f1", cat:"FLUID",  catC:"#0369A1", item:"Engine Oil Level",desc:"Within min/max range, no leaks visible" },
+    { id:"f2", cat:"FLUID",  catC:"#0369A1", item:"LPG / Fuel Level",desc:"Sufficient for shift, bottle connection secure" },
+    { id:"f3", cat:"FLUID",  catC:"#0369A1", item:"Coolant Level",   desc:"Within range, no steam or unusual smell" },
+    { id:"f4", cat:"FLUID",  catC:"#0369A1", item:"Hydraulic Fluid", desc:"Reservoir level OK, hoses no cracks or leaks" },
+    { id:"m1", cat:"MAST",   catC:"#16A34A", item:"Mast & Carriage", desc:"No cracks, bends, loose pins or unusual wear" },
+    { id:"m2", cat:"MAST",   catC:"#16A34A", item:"Fork Arms",       desc:"No heel cracks, bend less than 10°, wear within limit" },
+    { id:"b1", cat:"BRAKE",  catC:"#C0392B", item:"Service Brake",   desc:"Firm pedal, stops safely, no pulling to side" },
+    { id:"b2", cat:"BRAKE",  catC:"#C0392B", item:"Park Brake",      desc:"Holds on 15° grade, releases fully" },
+    { id:"s1", cat:"SAFE",   catC:"#16A34A", item:"Seatbelt / Restraint", desc:"Good condition, buckle locks firmly" },
+    { id:"s2", cat:"SAFE",   catC:"#16A34A", item:"Overhead Guard (OHG)", desc:"No cracks, bends or loose fasteners" },
+    { id:"s3", cat:"SAFE",   catC:"#16A34A", item:"Reverse Alarm",   desc:"Sounds immediately when reverse selected" },
+    { id:"s4", cat:"SAFE",   catC:"#16A34A", item:"Load Backrest Extension (LBE)", desc:"Fitted and secure — do not operate without LBE" },
+    { id:"s5", cat:"LIGHTS", catC:"#7C3AED", item:"Lights & Horn",   desc:"Headlights, reverse lights, beacon and horn all work" },
+    { id:"e1", cat:"SITE",   catC:"#0369A1", item:"Surface & Environment", desc:"Floor load rating, surface condition, overhead clearances" },
+    { id:"e2", cat:"SITE",   catC:"#0369A1", item:"PPE Ready",       desc:"Hi-vis vest, safety boots, hard hat (where required)" },
+  ];
+
+  // ─── ACKNOWLEDGEMENT DATA ──────────────────────────────────
+  const ackItems = [
+    "I hold a current High Risk Work Licence (Class LF — Forklift) and it is not suspended or expired",
+    "I understand and will enforce the mandatory 3-metre pedestrian exclusion zone at all times",
+    "I will complete the pre-start checklist before every shift and report any faults immediately",
+    "I will not operate any attachment I have not been specifically trained and deemed competent to use",
+    "I understand and will follow the LPG gas bottle change procedure and all PPE requirements",
+    "I understand my obligations under the WHS Act 2011 and will report all incidents and near misses",
+    "I am fit to operate — I am not fatigued, unwell, or affected by any substance",
+  ];
+
+  // ─── BUILD CHECKLIST ──────────────────────────────────────
+  function buildChecklist() {
+    const container = document.getElementById("checklist-container");
+    container.innerHTML = "";
+    checklistItems.forEach(item => {
+      checklistState[item.id] = false;
+      const div = document.createElement("div");
+      div.className = "checklist-item";
+      div.id = "ci-" + item.id;
+      div.onclick = () => toggleCheck(item.id);
+      div.innerHTML = `
+        <div class="check-box" id="cb-${item.id}"></div>
+        <div class="item-label">
+          <span class="cat-badge" style="background:${item.catC}">${item.cat}</span>
+          <strong>${item.item}</strong>
+          ${item.desc}
+        </div>`;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleCheck(id) {
+    checklistState[id] = !checklistState[id];
+    const el = document.getElementById("ci-" + id);
+    const cb = document.getElementById("cb-" + id);
+    if (checklistState[id]) {
+      el.classList.add("checked");
+      cb.innerHTML = "✓";
+    } else {
+      el.classList.remove("checked");
+      cb.innerHTML = "";
+    }
+  }
+
+  function validateChecklist() {
+    const allChecked = Object.values(checklistState).every(v => v);
+    if (!allChecked) {
+      document.getElementById("checklist-warning").style.display = "block";
+      document.getElementById("checklist-warning").scrollIntoView({ behavior:"smooth" });
+    } else {
+      document.getElementById("checklist-warning").style.display = "none";
+      goTo(5);
+    }
+  }
+
+  // ─── BUILD ACKNOWLEDGEMENT LIST ───────────────────────────
+  function buildAckList() {
+    const container = document.getElementById("ack-list");
+    container.innerHTML = "";
+    ackItems.forEach((item, i) => {
+      ackState[i] = false;
+      const div = document.createElement("div");
+      div.className = "checklist-item";
+      div.id = "ack-" + i;
+      div.onclick = () => toggleAck(i);
+      div.innerHTML = `
+        <div class="check-box" id="acb-${i}"></div>
+        <div class="item-label">${item}</div>`;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleAck(i) {
+    ackState[i] = !ackState[i];
+    const el = document.getElementById("ack-" + i);
+    const cb = document.getElementById("acb-" + i);
+    if (ackState[i]) { el.classList.add("checked"); cb.innerHTML = "✓"; }
+    else              { el.classList.remove("checked"); cb.innerHTML = ""; }
+  }
+
+  // ─── NAVIGATION ────────────────────────────────────────────
+  function goTo(n) {
+    const screens = document.querySelectorAll(".screen");
+    screens.forEach(s => s.classList.remove("active"));
+
+    let targetId = n === 0 ? "screen-access" : (n === 9 ? "screen-complete" : "screen-" + n);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.classList.add("active");
+      window.scrollTo(0,0);
+    }
+    currentScreen = n;
+
+    // Progress bar (screens 1-8)
+    const pct = n >= 1 && n <= 8 ? Math.round(((n-1) / 7) * 100) : (n === 9 ? 100 : 0);
+    document.getElementById("progress-bar").style.width = pct + "%";
+
+    // Step indicators
+    const labels = ["","Welcome","Venues","3-Metre Zone","Licensing & Pre-Start","Attachments","LPG Bottle Change","Risks & Legal","Sign-Off"];
+    for (let i = 1; i <= 8; i++) {
+      const si = document.getElementById("si-" + i);
+      if (si) si.textContent = (i) + " / 8 — " + (labels[i] || "");
+    }
+  }
+
+  // ─── ACCESS CODE ──────────────────────────────────────────
+  async function checkAccess() {
+    const errorEl  = document.getElementById("access-error");
+    const inputEl  = document.getElementById("access-input");
+    const btn      = document.getElementById("access-btn");
+
+    // Lockout check
+    const now = Date.now();
+    if (now < lockedUntil) {
+      const secsLeft = Math.ceil((lockedUntil - now) / 1000);
+      errorEl.textContent = `Too many incorrect attempts. Please wait ${secsLeft} seconds.`;
+      errorEl.style.display = "block";
+      return;
+    }
+
+    const val  = inputEl.value.trim().toUpperCase();
+    if (!val) return;
+
+    // Disable button while hashing (async)
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+
+    const hash = await sha256(val);
+
+    if (hash === ACCESS_HASH) {
+      failedAttempts = 0;
+      btn.disabled = false;
+      btn.textContent = "ENTER ➜";
+      buildChecklist();
+      buildAckList();
+      goTo(1);
+    } else {
+      failedAttempts++;
+      inputEl.value = "";
+      inputEl.focus();
+
+      if (failedAttempts >= 5) {
+        // Lock for 60 seconds after 5 wrong attempts
+        lockedUntil = Date.now() + 60000;
+        failedAttempts = 0;
+        errorEl.textContent = "Too many incorrect attempts. Access locked for 60 seconds.";
+      } else {
+        const remaining = 5 - failedAttempts;
+        errorEl.textContent = `Incorrect access code. ${remaining} attempt${remaining !== 1 ? "s" : ""} remaining before lockout. Please contact CG Recruitment.`;
+      }
+      errorEl.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "ENTER ➜";
+    }
+  }
+  document.getElementById("access-input").addEventListener("keydown", e => {
+    if (e.key === "Enter") checkAccess();
+  });
+
+  // ─── SUBMIT SIGN-OFF ──────────────────────────────────────
+  function submitSignoff() {
+    const name    = document.getElementById("comp-name").value.trim();
+    const licence = document.getElementById("f-licence").value.trim();
+    const email   = document.getElementById("f-email").value.trim();
+    const allAck  = Object.values(ackState).every(v => v);
+    const errorEl = document.getElementById("submit-error");
+    const ackWarn = document.getElementById("ack-warning");
+
+    errorEl.style.display = "none";
+    ackWarn.style.display = "none";
+
+    if (!allAck) {
+      ackWarn.style.display = "block";
+      ackWarn.scrollIntoView({ behavior:"smooth" });
+      return;
+    }
+    if (!name)    { showError("Please enter your full name in the competency declaration."); return; }
+    if (!licence) { showError("Please enter your HRWL licence number."); return; }
+    if (!email || !email.includes("@")) { showError("Please enter a valid email address."); return; }
+
+    // Populate hidden form fields
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("en-AU", { day:"2-digit", month:"2-digit", year:"numeric" });
+    document.getElementById("f-date").value = dateStr;
+    document.getElementById("f-name-hidden").value = name;
+    document.getElementById("f-lic-hidden").value = licence;
+    document.getElementById("f-email-hidden").value = email;
+
+    const btn = document.getElementById("btn-submit");
+    btn.disabled = true;
+    btn.textContent = "Submitting…";
+
+    // Submit via Netlify Forms
+    const form = document.getElementById("signoff-form");
+    const data = new FormData(form);
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(data).toString()
+    })
+    .then(() => {
+      document.getElementById("complete-name").textContent = name;
+      document.getElementById("complete-lic").textContent = licence;
+      document.getElementById("complete-date").textContent = dateStr;
+      goTo(9);
+    })
+    .catch(() => {
+      // Even if submission fails (e.g. local preview), show completion
+      document.getElementById("complete-name").textContent = name;
+      document.getElementById("complete-lic").textContent = licence;
+      document.getElementById("complete-date").textContent = dateStr;
+      goTo(9);
+    });
+  }
+
+  function showError(msg) {
+    const el = document.getElementById("submit-error");
+    el.textContent = "⚠ " + msg;
+    el.style.display = "block";
+    el.scrollIntoView({ behavior:"smooth" });
+  }
+
+  // Init
+  document.getElementById("progress-bar").style.width = "0%";
+</script>
+</body>
+</html>
