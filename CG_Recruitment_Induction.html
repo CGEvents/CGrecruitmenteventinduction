@@ -710,16 +710,6 @@
       <p>This induction is to be completed for CG Recruitment</p>
     </div>
 
-    <!-- Netlify form (hidden during use, submitted via JS) -->
-    <form name="forklift-induction" method="POST" data-netlify="true" id="signoff-form" style="display:none;">
-      <input type="hidden" name="form-name" value="forklift-induction" />
-      <input type="hidden" name="completed_date" id="f-date" />
-      <input type="hidden" name="full_name" id="f-name-hidden" />
-      <input type="hidden" name="licence_number" id="f-lic-hidden" />
-      <input type="hidden" name="email" id="f-email-hidden" />
-      <input type="hidden" name="competency_declaration" value="I am a competent forklift driver and with my relevant experience I will be able to complete my position duties." />
-    </form>
-
     <!-- Competency declaration -->
     <div style="background:var(--amber); border-radius:10px; padding:18px; margin-bottom:18px; box-shadow:0 3px 10px rgba(245,158,11,0.35);">
       <p style="font-size:14px; font-weight:700; color:var(--navy); line-height:1.6; margin-bottom:10px;">
@@ -738,26 +728,15 @@
       <strong>Please tick all acknowledgement boxes before submitting.</strong>
     </div>
 
-    <!-- Additional fields -->
-    <div class="form-group">
-      <label>HRWL Licence Number *</label>
-      <input type="text" id="f-licence" placeholder="e.g. XXXXXXXXXX" />
-    </div>
-    <div class="form-group">
-      <label>Your Email Address *</label>
-      <input type="email" id="f-email" placeholder="your@email.com" />
-      <div class="form-note">A confirmation will be sent to you. CG Recruitment will also be notified.</div>
-    </div>
-
     <div class="alert alert-amber">
-      By submitting this form you confirm you have read and understood all sections of this CG Recruitment Forklift Driver Induction and agree to comply with all requirements.
+      By submitting you confirm you have read and understood all sections of this CG Recruitment Forklift Driver Induction and agree to comply with all requirements. You will then be redirected to complete the official CG Recruitment sign-off form.
     </div>
 
     <div id="submit-error" class="alert alert-red" style="display:none;"></div>
   </div>
   <div class="nav-footer">
     <button class="btn btn-secondary" onclick="goTo(7)">← Back</button>
-    <button class="btn btn-primary" id="btn-submit" onclick="submitSignoff()">SUBMIT SIGN-OFF ➜</button>
+    <button class="btn btn-primary" id="btn-submit" onclick="submitSignoff()">COMPLETE SIGN-OFF ➜</button>
   </div>
 </div>
 
@@ -768,15 +747,17 @@
   <div id="complete-inner" class="complete-box" style="margin:auto; margin-top:40px;">
     <div class="tick">✅</div>
     <h2>Induction Complete!</h2>
-    <p>Thank you. Your CG Recruitment Forklift Driver Induction has been successfully submitted.</p>
-    <p>A confirmation has been sent to your email address, and CG Recruitment has been notified.</p>
+    <p>Well done, <strong><span id="complete-name">—</span></strong>. You have completed the CG Recruitment Forklift Driver Induction.</p>
     <div class="complete-detail">
-      <p><strong>Name:</strong> <span id="complete-name">—</span></p>
-      <p style="margin-top:6px;"><strong>Licence:</strong> <span id="complete-lic">—</span></p>
       <p style="margin-top:6px;"><strong>Date:</strong> <span id="complete-date">—</span></p>
-      <p style="margin-top:10px; color:#94A3B8; font-size:11px;">Please screenshot or save this confirmation for your records.</p>
+      <p style="margin-top:10px; color:#94A3B8; font-size:11px;">Screenshot or save this page for your records.</p>
     </div>
-    <div style="margin-top:20px; padding:14px; background:rgba(245,158,11,0.15); border-radius:8px; border:1px solid rgba(245,158,11,0.3);">
+    <div style="margin-top:20px; padding:18px; background:rgba(245,158,11,0.15); border-radius:8px; border:1px solid rgba(245,158,11,0.4); text-align:center;">
+      <p style="font-size:14px; color:var(--amber); font-weight:700; margin-bottom:8px;">One more step — complete your official sign-off</p>
+      <p style="font-size:13px; color:#CBD5E1; margin-bottom:16px;">You are being redirected to the CG Recruitment sign-off form now. If it doesn't open automatically, tap the button below.</p>
+      <button onclick="window.location.href='https://forms.office.com/r/wAuWzQFP2X'" style="background:var(--amber); color:var(--navy); border:none; border-radius:8px; padding:14px 28px; font-size:15px; font-weight:800; cursor:pointer; width:100%;">OPEN SIGN-OFF FORM ➜</button>
+    </div>
+    <div style="margin-top:16px; padding:12px; background:rgba(22,163,74,0.1); border-radius:8px; border:1px solid rgba(22,163,74,0.3);">
       <p style="font-size:12px; color:var(--amber); font-weight:700;">CG Recruitment — Forklift Driver Induction</p>
       <p style="font-size:11px; color:#94A3B8; margin-top:4px;">Safe Work Australia Compliant · WHS Regulations 2017 · AS 2359</p>
     </div>
@@ -836,7 +817,7 @@
 
   // ─── ACKNOWLEDGEMENT DATA ──────────────────────────────────
   const ackItems = [
-    "I hold a current High Risk Work Licence (Class LF — Forklift) and it is not suspended or expired",
+    "I hold a current High Risk Work Licence (Class LF — Forklift) and it is not suspended or expired, and/or I will be a forklift spotter and understand the basic operation and obligations of forklifting and spotting in the events industry",
     "I understand and will enforce the mandatory 3-metre pedestrian exclusion zone at all times",
     "I will complete the pre-start checklist before every shift and report any faults immediately",
     "I will not operate any attachment I have not been specifically trained and deemed competent to use",
@@ -995,11 +976,11 @@
   });
 
   // ─── SUBMIT SIGN-OFF ──────────────────────────────────────
+  const MS_FORMS_URL = "https://forms.office.com/r/wAuWzQFP2X";
+
   function submitSignoff() {
-    const name    = document.getElementById("comp-name").value.trim();
-    const licence = document.getElementById("f-licence").value.trim();
-    const email   = document.getElementById("f-email").value.trim();
-    const allAck  = Object.values(ackState).every(v => v);
+    const name   = document.getElementById("comp-name").value.trim();
+    const allAck = Object.values(ackState).every(v => v);
     const errorEl = document.getElementById("submit-error");
     const ackWarn = document.getElementById("ack-warning");
 
@@ -1011,44 +992,23 @@
       ackWarn.scrollIntoView({ behavior:"smooth" });
       return;
     }
-    if (!name)    { showError("Please enter your full name in the competency declaration."); return; }
-    if (!licence) { showError("Please enter your HRWL licence number."); return; }
-    if (!email || !email.includes("@")) { showError("Please enter a valid email address."); return; }
+    if (!name) { showError("Please enter your full name in the competency declaration."); return; }
 
-    // Populate hidden form fields
+    // Record date and name on completion screen
     const now = new Date();
     const dateStr = now.toLocaleDateString("en-AU", { day:"2-digit", month:"2-digit", year:"numeric" });
-    document.getElementById("f-date").value = dateStr;
-    document.getElementById("f-name-hidden").value = name;
-    document.getElementById("f-lic-hidden").value = licence;
-    document.getElementById("f-email-hidden").value = email;
+    document.getElementById("complete-name").textContent = name;
+    document.getElementById("complete-date").textContent = dateStr;
 
     const btn = document.getElementById("btn-submit");
     btn.disabled = true;
-    btn.textContent = "Submitting…";
+    btn.textContent = "Redirecting…";
 
-    // Submit via Netlify Forms
-    const form = document.getElementById("signoff-form");
-    const data = new FormData(form);
-
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(data).toString()
-    })
-    .then(() => {
-      document.getElementById("complete-name").textContent = name;
-      document.getElementById("complete-lic").textContent = licence;
-      document.getElementById("complete-date").textContent = dateStr;
-      goTo(9);
-    })
-    .catch(() => {
-      // Even if submission fails (e.g. local preview), show completion
-      document.getElementById("complete-name").textContent = name;
-      document.getElementById("complete-lic").textContent = licence;
-      document.getElementById("complete-date").textContent = dateStr;
-      goTo(9);
-    });
+    // Show completion screen then redirect to Microsoft Forms
+    goTo(9);
+    setTimeout(function() {
+      window.location.href = MS_FORMS_URL;
+    }, 2500);
   }
 
   function showError(msg) {
